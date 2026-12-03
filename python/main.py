@@ -362,6 +362,12 @@ def longest_subStr_len(str):
 
 #* 10. Generate all possible permutations of a given list of numbers.
 
+# pattern : recursion (pick one item to go first, then permute the rest)
+# trick : for each item, remove it, get all permutations of the remaining items from a smaller call, and put the item in front of each one. 
+# The base case is an empty list, which returns [[]]
+# time O(n² · n!) :  as written, usually quoted as O(n · n!) : there are n! permutations and each has n items, so just writing the output
+# costs n · n!. Your version also rebuilds [curr] + j at every level of the recursion, which adds one more factor of n
+# space O(n · n!) : the result holds n! lists of n items each. The recursion goes n levels deep, but that is small next to the result
 def permutations(num_list):
     if len(num_list) == 0:
         return [[]]
@@ -388,33 +394,45 @@ def permutations(num_list):
 #* 11. Reverse a list in place with a two-pointer approach (no `reverse()`, slicing or `reversed`). 
 #* Then extend it to reverse only the segment between indices `i` and `j`
 
-
-def reverse_list(num_list):
+# pattern : two pointers from opposite ends (swap and move inward)
+# trick : put one pointer at each end, swap the two items, move left forward and right back, and stop when left is no longer before right.
+# Part 2 is the same loop, with the pointers starting at i and j instead of the two ends
+# time O(n) : about n/2 swaps, and constants are dropped. For part 2 it is O(j - i + 1), which is at most n
+# space O(1) : the swap needs no extra list, only the two pointers
+def reverse_list(num_list , a=None , b=None):
     if len(num_list) <= 1:
         return num_list
 
-    i = 0 
-    j = len(num_list) - 1
-    while(i<j):
-        # storing values
-        num1 = num_list[i]
-        num2 = num_list[j]
-    
-        # replacing vlaues
-        num_list[i] = num2
-        num_list[j] = num1
+    # reversing the whole list and reverse a specfic part of the list
+    if i is None:
+        i = 0
+    if j is None:
+        j = len(num_list) - 1
 
-        # counter increment and decrement to get next values
-        i+=1
-        j-=1
-       
+    # my rule: bad indices leave the list unchanged
+    if i < 0 or j >= len(num_list):
+        return
+    
+   
+    while(i<j):
+         # storing values
+         num1 = num_list[i]
+         num2 = num_list[j]
+    
+         # replacing vlaues
+         num_list[i] = num2
+         num_list[j] = num1
+
+         # counter increment and decrement to get next values
+         i+=1
+         j-=1
 
     print(num_list)
 
 
-# reverse_list([1, 2, 3, 4, 5])
+# reverse_list([1, 2, 3, 4, 5] ,1,3)
 # reverse_list([1, 2, 3, 4, 5, 6])
-# reverse_list(['a', 'b', 'c', 'd'])
+# reverse_list(['a', 'b', 'c', 'd'] ,1,3)
 # reverse_list([1, 2] )
 # reverse_list([1] )
 # reverse_list([1] )
