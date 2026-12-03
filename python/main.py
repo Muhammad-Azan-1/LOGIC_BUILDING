@@ -320,3 +320,103 @@ def merge_sort_list(lst1 , lst2):
 # print(merge_sort_list([1, 2, 2, 3], [2, 4]))
 # print(merge_sort_list([1, 3, 5], [1, 3, 5]))
 
+
+#* 9. Find the length of the longest substring without repeating characters.
+
+# pattern : brute force (nested loops, expanding substring from every start index)
+# trick : from each start index, keep adding characters until one repeats inside the current substring, record that length, and the answer is the biggest length found
+# time O(n²) : n start positions, each one scans and copies up to n characters
+# space O(n·k) as written, because the dict stores substrings. Tracking only the best length would cut it to O(k)
+
+def longest_subStr_len(str):
+    if(str == ""):
+        return ("" , 0)
+    
+    final_result = {}
+    index = 0
+    for x in str:
+        curr_val = x
+        curr_result = curr_val
+        for y in str[index+1:]:
+            if y not in curr_result :
+                curr_result += y
+            else:
+                break
+        final_result[curr_result] = len(curr_result)
+        index +=1
+
+    for k,v in final_result.items():
+        if v == max(final_result.values()):
+            return (k,v)
+        
+    
+
+# print(longest_subStr_len("abcabcbb"))
+# print(longest_subStr_len("bbbbb"))
+# print(longest_subStr_len("pwwkew"))
+# print(longest_subStr_len("dvdf"))
+# print(longest_subStr_len("aab"))
+# print(longest_subStr_len("   "))
+
+
+
+#* 10. Generate all possible permutations of a given list of numbers.
+
+def permutations(num_list):
+    if len(num_list) == 0:
+        return [[]]
+    result = []
+    count = 0
+    for i in num_list:
+        curr = i
+        remaning = num_list[:count] + num_list[count+1:]
+        for j in permutations(remaning):  
+            new_list = [curr] + j
+            result.append(new_list) 
+        count+=1
+    return result
+
+# print(permutations([1,2,3]))
+# print(permutations([1, 2]))
+# print(permutations([1, 2, 3, 4]))
+# print(permutations([]))
+# print(permutations([7]))
+# print(permutations([-1, 0, 1]))
+# print(permutations([1, 1, 2]))
+
+
+#* 11. Reverse a list in place with a two-pointer approach (no `reverse()`, slicing or `reversed`). 
+#* Then extend it to reverse only the segment between indices `i` and `j`
+
+
+def reverse_list(num_list):
+    if len(num_list) <= 1:
+        return num_list
+
+    i = 0 
+    j = len(num_list) - 1
+    while(i<j):
+        # storing values
+        num1 = num_list[i]
+        num2 = num_list[j]
+    
+        # replacing vlaues
+        num_list[i] = num2
+        num_list[j] = num1
+
+        # counter increment and decrement to get next values
+        i+=1
+        j-=1
+       
+
+    print(num_list)
+
+
+# reverse_list([1, 2, 3, 4, 5])
+# reverse_list([1, 2, 3, 4, 5, 6])
+# reverse_list(['a', 'b', 'c', 'd'])
+# reverse_list([1, 2] )
+# reverse_list([1] )
+# reverse_list([1] )
+# reverse_list([1, 2, 1] )
+

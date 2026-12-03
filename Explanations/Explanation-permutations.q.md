@@ -1,5 +1,11 @@
 
 
+- A permutation is an arrangement of items in a specific order where the sequence matters. Changing the order of the same items creates a different permutation.
+
+Key Idea & Examples
+
+• Order matters: ABC and ACB use the exact same letters, but they are two different permutations.
+
 ## 1. The Blueprint
 
 # The initial function is called with our full list: `permutations([1, 2, 3])`.

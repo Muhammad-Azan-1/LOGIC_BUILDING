@@ -297,3 +297,36 @@ function find_common(arr1 , arr2){
 // console.log(find_common([7], [7])) 
 // console.log(find_common([1, 2, 3], [4, 5, 6]))
 // console.log(find_common([1, 2, 2, 3], [2, 2, 4] ))
+
+
+//* 9 Write a function to check if two strings are perfect anagrams of each other.
+
+// pattern : frequency map (hash map counting)
+// trick : if the lengths differ, return false. Otherwise +1 for each char of str1 and -1 for each char of str2. Anagrams leave every count at 0
+// time O(n) : two passes one after the other is 2n, and constants are dropped, so O(n)
+// space O(k) : // space O(k) : the object holds one entry per distinct character, so memory depends on how many different characters there are in the string
+// , not on string length
+function checkAnagrams(str1 , str2){
+    let track = {}
+    if(str1.length != str2.length ){
+        return false
+    }
+
+    for (let val of str1){
+        track[val] = (track[val] || 0) + 1
+    }
+    for(let val of str2){
+        track[val] = track[val] -1
+    }
+
+   return Object.values(track).every((item)=> item == 0)
+
+
+
+
+}
+
+console.log(checkAnagrams("listen", "silent" ))
+console.log(checkAnagrams("abc", "abcd"))
+
+
